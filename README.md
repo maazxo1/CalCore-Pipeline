@@ -8,7 +8,7 @@ Recognising a pizza is the easy half. The question that matters for nutrition is
 
 It is the server behind the [CalCore app](https://github.com/maazxo1/CalCore), and it also works on its own from the command line.
 
-## <img src=".github/assets/how.svg" width="22" align="top" alt=""> The six steps
+## <img src=".github/assets/how.svg" width="22" align="center" alt=""> The six steps
 
 | Step | Model | What it adds |
 |---|---|---|
@@ -23,14 +23,14 @@ EfficientNet knows 101 dishes well. When its confidence drops below 65%, CLIP ta
 
 Between the steps there are checks for the ways this goes wrong. Blurry photos are turned away, two boxes on the same food are merged, and every food has a sensible weight range so a bad depth map can't produce a two-kilo cupcake.
 
-## <img src=".github/assets/results.svg" width="22" align="top" alt=""> How good is it?
+## <img src=".github/assets/results.svg" width="22" align="center" alt=""> How good is it?
 
 | Model | Trained on | Result |
 |---|---|---|
 | Detector, YOLOv8l | 113,884 images, 205 classes, 30 epochs | mAP50 **0.551**, mAP50-95 0.405 |
 | Classifier, EfficientNetV2-L | Food-101, 25 epochs | **90.0%** validation accuracy |
 
-The detector's precision is 0.585 and its recall 0.515. In plain terms, it does well on common dishes and misses things on crowded plates. That was trained on one RTX 4060, at about an hour per classifier epoch. On the same card, a photo takes one to two seconds from upload to answer.
+The detector's precision is 0.585 and its recall 0.515. In plain terms, it finds about half of the labelled foods in the validation photos, so check the list before you trust the total. Everything was trained on one RTX 4060, at about an hour per classifier epoch. On that card, one photo takes one to two seconds.
 
 These scores cover finding and naming food. The weight estimates have not been measured against a kitchen scale, so read them as estimates.
 
@@ -42,7 +42,7 @@ These scores cover finding and naming food. The weight estimates have not been m
 </tr>
 </table>
 
-## <img src=".github/assets/start.svg" width="22" align="top" alt=""> Run it
+## <img src=".github/assets/start.svg" width="22" align="center" alt=""> Run it
 
 You need Python 3.10 or 3.11. An NVIDIA card with 8 GB makes it quick; without one it still works, slowly.
 
@@ -69,7 +69,7 @@ python main.py samples/food.jpg
 uvicorn api_server:app --host 0.0.0.0 --port 8000
 ```
 
-## <img src=".github/assets/api.svg" width="22" align="top" alt=""> Using the API
+## <img src=".github/assets/api.svg" width="22" align="center" alt=""> Using the API
 
 ```bash
 curl -F "file=@dinner.jpg" http://localhost:8000/analyze
@@ -96,7 +96,7 @@ A shortened reply, to show the shape:
 
 `/health` reports whether the models are loaded, and `/docs` has the full interactive reference.
 
-## <img src=".github/assets/config.svg" width="22" align="top" alt=""> Settings worth knowing
+## <img src=".github/assets/config.svg" width="22" align="center" alt=""> Settings worth knowing
 
 | Variable | In `.env.example` | What it changes |
 |---|---|---|
@@ -106,7 +106,7 @@ A shortened reply, to show the shape:
 | `YOLO_CONF` | `0.10` | Lower finds more food, and more things that aren't food |
 | `GPU_CONCURRENCY` | `1` | Raise it only with more than 12 GB of video memory |
 
-## <img src=".github/assets/map.svg" width="22" align="top" alt=""> Finding your way around
+## <img src=".github/assets/map.svg" width="22" align="center" alt=""> Finding your way around
 
 | Path | What is in it |
 |---|---|
