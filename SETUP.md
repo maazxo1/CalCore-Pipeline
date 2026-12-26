@@ -182,9 +182,9 @@ Expected output:
   ↓ weights/efficientnet_food101/best.pth  (~451 MB)
   [████████████████████] 100%
 
-  ✓ weights/efficientnet_food101/labels.txt already present — skipping
+  ok weights/efficientnet_food101/labels.txt already present — skipping
 
-✅ Done.
+Done.
 ```
 
 ### Step 2 — Third-party weights (manual)
